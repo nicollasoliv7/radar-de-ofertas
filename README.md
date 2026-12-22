@@ -38,7 +38,7 @@ npm run exemplo
 
 **4. Mostra o mercado.** Quais assuntos todo mundo repete, quais quase ninguém usa, preço do meio, funil mais comum e a primeira frase de quem está vendendo.
 
-**5. Monta a página.** Você conta o que vende uma vez e baixa um de sete modelos já preenchidos, num arquivo HTML só. O celular, os documentos e a capa do livro saem com o nome e as entregas do seu produto, e a sua foto entra no lugar da foto de exemplo. A estrutura veio do estudo de páginas que ficaram meses recebendo anúncio, com desenho e texto feitos do zero.
+**5. Monta a página.** Você conta o que vende uma vez e baixa um de sete modelos já preenchidos, num arquivo HTML só. O celular, os documentos e a capa do livro saem com o nome e as entregas do seu produto. Os personagens 3D foram feitos pra este projeto e são de uso livre; a sua foto, se você puser, entra no lugar deles. A estrutura veio do estudo de páginas que vendem bem, com desenho e texto feitos do zero.
 
 ![Os sete modelos de página no celular](docs/fotos/modelos.jpg)
 
@@ -110,7 +110,7 @@ Projeto independente, sem vínculo com a Meta.
 |---|---|
 | `src/` | coleta, notas, servidor local, modelos e ideias |
 | `painel/` | a tela, em HTML, CSS e JavaScript puros |
-| `modelos/` | as sete páginas, os desenhos do produto e as fotos de domínio público |
+| `modelos/` | as sete páginas, os desenhos do produto e os personagens 3D de uso livre |
 | `docs/` | [guia de copy](docs/copy.md) e [guia de criativos](docs/criativos.md) |
 | `.claude/skills/` | os quatro comandos do Claude Code |
 

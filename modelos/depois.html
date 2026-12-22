@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR"{{#FOTO}} class="com-foto"{{/FOTO}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,30 +12,28 @@
 <!-- PIXEL: cole aqui o código do seu pixel -->
 <style>
 {{BASE_CSS}}
-:root{--fundo:#f3f6fb;--tinta:#0c1a33;--fraca:#51607a;--cor:#0f9d58;--na-cor:#fff;--marca:#1c5be0;--icone:#0f9d58;--carta:#fff;--fio:#0c1a331f;--tit:Figtree,system-ui,sans-serif;--txt:Figtree,system-ui,sans-serif;--peso:800;--esp:-.03em;--rb:16px}
-.bt{background:#0b7f46;min-height:66px;font-size:1.250rem;box-shadow:0 18px 30px -18px #0b7f46}
-.etapas{background:#fff;border-bottom:1px solid var(--fio)}.etapas ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin-inline:auto;padding:18px 20px 16px;text-align:center;font-weight:600;font-size:.9375rem;line-height:1.3}.etapas li{position:relative;display:grid;justify-items:center;gap:8px;color:var(--fraca)}.etapas li::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:3px;background:#dce3ee}.etapas li:first-child::before{display:none}.etapas i{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;background:#dce3ee;display:grid;place-items:center;font-style:normal;font-weight:800;color:#51607a}.etapas .feito i{background:#0f9d58;color:#fff}.etapas .feito .ic{width:20px;height:20px;stroke-width:3}.etapas .agora{color:var(--tinta)}.etapas .agora i{background:var(--marca);color:#fff;box-shadow:0 0 0 6px #1c5be026}.etapas .agora::before{background:#0f9d58}
-.a{padding-top:clamp(36px,4.500vw,60px)}.a h1{font-size:clamp(2rem,4vw,3.125rem);max-width:22ch}
-.lado{display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,.95fr);background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 50px 90px -60px #0c1a33;margin-top:clamp(28px,4vw,48px)}
-.vitrine{position:relative;min-height:560px;background:radial-gradient(80% 70% at 50% 45%,#5b8cf7,#1c4fd0 60%,#143a9e);overflow:hidden}.vitrine .folha{position:absolute;width:44%;top:13%}.vitrine .folha:nth-of-type(1){left:7%;rotate:-9deg}.vitrine .folha:nth-of-type(2){right:7%;rotate:9deg}.vitrine .folha:nth-of-type(n+3){display:none}.vitrine .cel{position:absolute;width:42%;left:29%;top:22%;z-index:2}
-.pedido{padding:clamp(26px,3.500vw,46px);display:grid;gap:20px;align-content:center}.pedido strong{font:900 clamp(3.250rem,6vw,4.500rem)/1 var(--tit);letter-spacing:-.05em;white-space:nowrap;display:block}.nao{justify-self:center;text-align:center;padding:12px;color:var(--fraca);text-underline-offset:4px}
-.cartoes{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}.cartoes li{flex:0 1 350px;background:#fff;border-radius:22px;padding:26px;display:grid;gap:8px;align-content:start}.cartoes .ic{width:46px;height:46px;padding:11px;border-radius:13px;background:#e4ecfd;color:var(--marca);margin-bottom:8px}.cartoes .brinde .ic{background:#dcf5e6;color:#0b7f46}
-.calma{max-width:760px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:#e3f6eb;border-radius:24px;padding:28px 32px}.calma .ic{width:52px;height:52px;color:#0b7f46}
-@media(max-width:800px){.lado{grid-template-columns:minmax(0,1fr);border-radius:26px}.vitrine{min-height:340px}.vitrine .cel{width:46%;left:27%;top:12%}.vitrine .folha{top:16%;width:46%}.vitrine .folha:nth-of-type(1){left:-4%}.vitrine .folha:nth-of-type(2){right:-4%}.etapas ol{font-size:.8750rem}.calma{padding:22px}}
+:root{--tit:Figtree,system-ui,sans-serif;--txt:Figtree,system-ui,sans-serif;--peso:850;--esp:-.042em;--rb:16px;--marca:#1c4fd8;--carta:#fff}
+:root,.tres{--fundo:#fff;--tinta:#0b1c46;--fraca:#4c5b80;--duas:#1c4fd8;--cor:#ffc83d;--na-cor:#0b1c46;--icone:#1c4fd8;--fio:#0b1c4626}.um{--fundo:#1c4fd8;--tinta:#fff;--fraca:#dbe5ff;--duas:#ffc83d;--cor:#ffc83d;--na-cor:#0b1c46;--icone:#ffc83d;--fio:#ffffff4d}.quatro{--fundo:#e6edff;--tinta:#0b1c46;--fraca:#4c5b80;--duas:#1c4fd8;--fio:#0b1c4626}.dois{--fundo:#0b1c46;--tinta:#fff;--fraca:#c3cfee;--fio:#ffffff33}
+.etapas ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin-inline:auto;padding:18px 20px 16px;text-align:center;font-weight:600;font-size:.9375rem;line-height:1.3}.etapas li{position:relative;display:grid;justify-items:center;gap:8px;color:var(--fraca)}.etapas li::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:3px;background:#dce3ee}.etapas li:first-child::before{display:none}.etapas i{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;background:#dce3ee;display:grid;place-items:center;font-style:normal;font-weight:800;color:#4c5b80}.etapas .feito i{background:#0b7f46;color:#fff}.etapas .feito .ic{width:20px;height:20px;stroke-width:3}.etapas .agora{color:var(--tinta)}.etapas .agora i{background:var(--marca);color:#fff}.etapas .agora::before{background:#0b7f46}
+.a{overflow:clip}.a .w{display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,.95fr);gap:0 clamp(24px,4vw,64px);align-items:end}.a .diz{padding-top:clamp(48px,5.500vw,84px);display:grid;gap:20px;align-self:start}.a .gente{width:min(500px,92%);justify-self:center;background-image:var(--outra)}.a .lado{display:grid}
+.pedido{background:#fff;color:#0b1c46;border-radius:32px;padding:clamp(28px,3.400vw,48px);display:grid;gap:22px;margin-block:clamp(48px,5.500vw,84px);align-self:center;--fraca:#4c5b80;--icone:#1c4fd8;--fio:#0b1c4626}.pedido h2{font-size:clamp(1.875rem,2.800vw,2.500rem);line-height:1.08}.pedido strong{font:900 clamp(min(4.500rem,18vw),7.500vw,6.500rem)/.9 var(--tit);letter-spacing:-.055em;word-spacing:.06em;white-space:nowrap;display:block}.pedido .bt{min-height:68px;font-size:1.250rem}.nao{justify-self:center;text-align:center;padding:12px;color:var(--fraca);text-underline-offset:4px}
+.junto{padding-top:clamp(72px,8.500vw,120px)}.junto .w{margin-bottom:40px;display:grid;gap:16px}.trilho .brinde{background:#1c4fd8;color:#fff}
+.calma .w{display:grid;grid-template-columns:minmax(0,1.200fr) minmax(0,.8fr);gap:32px;align-items:end}.calma .pilha{padding-block:clamp(72px,8.500vw,120px)}.calma .gente{width:min(420px,100%);justify-self:center}.calma{overflow:clip}
+@media(max-width:860px){.a .w,.calma .w{grid-template-columns:minmax(0,1fr)}.a .gente{width:300px;margin-top:12px}.a .w{padding-bottom:24px}.pedido{margin-block:0;margin-inline:-4px}.etapas ol{font-size:.8750rem}.calma .pilha{padding-bottom:0}.calma .gente{width:310px}}
 </style>
 </head>
 <body>
 {{>icones}}
-<div class="etapas"><ol><li class="feito"><i><svg class="ic" aria-hidden="true"><use href="#i-sim"/></svg></i>Pagamento confirmado</li><li class="agora" aria-current="step"><i>2</i>Uma oferta pra você</li><li><i>3</i>Seu acesso</li></ol></div>
+<div class="etapas tres"><ol><li class="feito"><i><svg class="ic" aria-hidden="true"><use href="#i-sim"/></svg></i>Pagamento confirmado</li><li class="agora" aria-current="step"><i>2</i>Uma oferta pra você</li><li><i>3</i>Seu acesso</li></ol></div>
 <main>
-<section class="w a"><div class="pilha meio"><h1>Quer {{RESULTADO}} mais rápido ainda?</h1><p class="sub">O que você comprou já está a caminho do seu e-mail. Isto aqui é um extra, e só aparece agora.</p></div>
-<div class="lado" id="comprar"><div class="vitrine" aria-hidden="true">{{#ENTREGAS}}<div class="folha">{{>peca}}</div>{{/ENTREGAS}}{{>celular}}</div>
-<div class="pedido"><h2>Junte {{NOME}} ao seu pedido</h2><ul class="ok">{{#ENTREGAS}}<li><b>{{NOME}}</b></li>{{/ENTREGAS}}{{#BONUS}}<li><b>Bônus: {{NOME}}</b></li>{{/BONUS}}</ul><div><strong>{{PRECO}}</strong>{{#COMPARACAO}}<p class="fraca" style="margin-top:8px">{{COMPARACAO}}.</p>{{/COMPARACAO}}</div>{{#LIMITE}}<p><b>{{LIMITE}}.</b></p>{{/LIMITE}}<a class="bt todo" href="{{LINK}}">Sim, quero somar</a>
+<section class="um a"><div class="w"><div class="lado"><div class="diz"><h1>Já que você está aqui: quer {{RESULTADO}} <em>ainda mais rápido?</em></h1><p class="sub">O que você comprou já está a caminho do seu e-mail. Isto é um extra: você escolhe.</p></div><i class="gente"></i></div>
+<div class="pedido" id="comprar"><h2>Junte {{NOME}} ao seu pedido</h2><ul class="ok">{{#ENTREGAS}}<li><b>{{NOME}}</b></li>{{/ENTREGAS}}{{#BONUS}}<li><b>Bônus: {{NOME}}</b></li>{{/BONUS}}</ul><div><strong>{{PRECO}}</strong>{{#COMPARACAO}}<p class="fraca" style="margin-top:14px">{{COMPARACAO}}.</p>{{/COMPARACAO}}</div>{{#LIMITE}}<p><b>{{LIMITE}}.</b></p>{{/LIMITE}}<a class="bt todo" href="{{LINK}}">Sim, quero somar</a>
 <!-- Coloque no link abaixo o acesso ao que a pessoa já comprou -->
 <a class="nao" href="#acesso">Não, obrigado. Quero só o que comprei</a></div></div></section>
-<section class="sec w"><div class="cab"><h2>O que entra junto</h2><p class="sub">{{MECANISMO}}.</p></div><ul class="cartoes">{{#ENTREGAS}}<li><svg class="ic" aria-hidden="true"><use href="#i-{{ICONE}}"/></svg><h3>{{NOME}}</h3><p class="fraca">{{TEXTO}}</p></li>{{/ENTREGAS}}{{#BONUS}}<li class="brinde"><svg class="ic" aria-hidden="true"><use href="#i-presente"/></svg><h3>{{NOME}}</h3><p class="fraca">Bônus. {{TEXTO}}</p></li>{{/BONUS}}</ul></section>
-{{#PROVA}}<section class="w" style="padding-bottom:clamp(56px,7vw,96px)"><blockquote class="cab" style="margin-bottom:0"><h2>{{PROVA}}</h2></blockquote></section>{{/PROVA}}
-<section class="w" style="padding-bottom:clamp(56px,7vw,96px)"><div class="calma"><svg class="ic" aria-hidden="true"><use href="#i-escudo"/></svg><p><b>{{GARANTIA}} dias pra devolver só esta parte.</b> Você fica com o que já comprou de qualquer jeito.</p></div><div class="pilha meio" style="margin-top:32px"><a class="bt" href="{{LINK}}">Sim, somar por {{PRECO}}</a><a class="nao" href="#acesso">Não, obrigado</a></div></section>
+<section class="tres junto"><div class="w"><h2>O que entra <em>junto</em></h2><p class="sub">{{MECANISMO}}.</p></div>{{>tira}}</section>
+{{#PROVA}}<section class="tres sec"><div class="w"><blockquote><h2>{{PROVA}}</h2></blockquote></div></section>{{/PROVA}}
+<section class="quatro calma"><div class="w"><div class="pilha"><h2>{{GARANTIA}} dias pra devolver <em>só esta parte</em></h2><p class="sub">Você fica com o que já comprou de qualquer jeito.</p><a class="bt" href="{{LINK}}">Sim, somar por {{PRECO}}</a><a class="nao" style="justify-self:start;padding-inline:0" href="#acesso">Não, obrigado</a></div><i class="gente"></i></div></section>
 </main>
-<footer class="fim"><div class="w"><span>{{EMPRESA}}</span><span>{{CONTATO}}</span><span>Este site não faz parte da Meta nem do Google.</span></div></footer>
+{{>rodape}}
+
 </body></html>

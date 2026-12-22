@@ -18,7 +18,7 @@ const CAMPOS = [
   linha('limite', 'Motivo real pra comprar agora', 'Prazo, vaga ou reajuste que existe mesmo. Sem isso, a parte some.', ''),
   { ...linha('duvidas', 'Perguntas que sempre fazem', 'Uma por linha. Pergunta? Resposta.', 'Funciona no meu celular? Funciona em qualquer celular com internet.\nPreciso instalar alguma coisa? Não. Abre pelo link que chega no seu e-mail.\nE se eu não gostar? Você pede o dinheiro de volta dentro do prazo e recebe tudo.'), linhas: true },
   linha('link', 'Link de compra', 'O endereço do seu pagamento.', ''),
-  { ...linha('foto', 'Uma foto sua ou do seu trabalho', 'Entra no lugar da foto de exemplo. Foto de verdade é melhor que foto de banco.', ''), imagem: true },
+  { ...linha('foto', 'Uma foto sua ou do seu trabalho', 'Entra no lugar do personagem 3D, na página inteira. Melhor em pé, do peito pra cima.', ''), imagem: true },
   linha('empresa', 'Quem vende', 'Nome da empresa e CNPJ, pro rodapé.', ''),
   linha('contato', 'Contato', 'E-mail ou WhatsApp de atendimento.', ''),
 ];
