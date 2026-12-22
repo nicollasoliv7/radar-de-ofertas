@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NOME}}: responda 4 perguntas</title>
+<meta name="description" content="{{MECANISMO}}.">
+<meta property="og:title" content="{{RESULTADO_M}}">
+<meta property="og:description" content="{{MECANISMO}}.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- PIXEL: cole aqui o código do seu pixel -->
+<style>
+:root{--fundo:#cfe8ff;--tinta:#071d3a;--fraca:#3d5775;--cor:#071d3a;--na-cor:#fff;--carta:#fff;--fio:#071d3a22;--tit:Onest,system-ui,sans-serif;--txt:Onest,system-ui,sans-serif;--peso:800}
+{{BASE_CSS}}
+main{min-height:100svh;display:grid;align-items:start}.q{max-width:720px;padding-block:clamp(24px,5vw,56px) 72px;display:grid;gap:30px}.fio{height:8px;border-radius:9px;background:#071d3a1f;overflow:hidden}.fio i{display:block;height:100%;background:var(--tinta);border-radius:9px;width:25%;transition:width .45s cubic-bezier(.32,.72,0,1)}
+.q h1{font-size:clamp(2rem,5.4vw,3.500rem);line-height:1.05}.ops{display:grid;gap:12px}.ops button{min-height:70px;padding:16px 26px;border:0;border-radius:20px;background:#fff;text-align:left;font-weight:700;font-size:1.1875rem;line-height:1.3;cursor:pointer;box-shadow:0 14px 26px -22px #071d3a;transition:transform .16s,background-color .16s,color .16s}.ops button:active,.ops .sim{background:var(--tinta);color:#fff;transform:scale(.98)}@media(hover:hover){.ops button:hover:not(.sim){background:#f0f8ff}}
+.passo{display:grid;gap:26px;animation:entra .35s cubic-bezier(.23,1,.32,1)}@keyframes entra{from{opacity:0;transform:translateX(28px)}}.volta{border:0;background:none;padding:12px 0;font-weight:600;cursor:pointer;justify-self:start;text-decoration:underline;text-underline-offset:4px}
+.res{background:#fff}.res .topo{background:var(--fundo);padding-block:clamp(36px,6vw,80px)}.res h1{max-width:18ch}.eco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}.eco li{background:#fff;border-radius:20px;padding:22px 24px;line-height:1.35}.eco small{display:block;color:var(--fraca);font-size:.9375rem;margin-bottom:4px}.eco b{font-size:1.1875rem}
+.plano{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:start}.card{background:var(--tinta);color:#fff;border-radius:30px;padding:clamp(28px,3.500vw,44px);display:grid;gap:18px;position:sticky;top:20px;--cor:#ffe24d;--na-cor:#071d3a}.card strong{font:800 clamp(3.750rem,7vw,5.250rem)/.92 var(--tit);letter-spacing:-.035em;white-space:nowrap;display:block;margin-bottom:10px}.card .menor{color:#b9cbe2}
+@media(max-width:800px){.eco,.plano{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+</style>
+</head>
+<body>
+<main id="quiz"><div class="w q"><div class="fio" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1"><i></i></div>
+<div class="passo" data-passo="1"><h1>Com que frequência acontece: {{PROBLEMA}}?</h1><div class="ops"><button>Todo dia</button><button>Toda semana</button><button>De vez em quando</button><button>Quase nunca</button></div></div>
+<div class="passo" data-passo="2" hidden><h1>O que mais te atrapalha hoje?</h1><div class="ops"><button>Falta de tempo</button><button>Não sei por onde começar</button><button>Já tentei e não deu certo</button><button>Acho tudo caro</button></div></div>
+<div class="passo" data-passo="3" hidden><h1>E se desse pra {{RESULTADO}}? O que mudaria primeiro?</h1><div class="ops"><button>Sobraria tempo</button><button>Entraria mais dinheiro</button><button>Eu passaria mais confiança</button><button>Eu dormiria melhor</button></div></div>
+<div class="passo" data-passo="4" hidden><h1>Quando você quer resolver?</h1><div class="ops"><button>Hoje</button><button>Esta semana</button><button>Este mês</button><button>Só estou olhando</button></div></div>
+<button class="volta" hidden>Voltar uma pergunta</button></div></main>
+<div class="res" id="resultado" hidden>
+<header class="topo"><div class="w pilha"><h1 tabindex="-1" id="titulo">Dá pra {{RESULTADO}} em {{TEMPO}}.</h1><p class="sub" id="fala"></p><a class="bt" href="#comprar" data-cta>Ver o meu plano</a></div><ul class="w eco"><li><small>Acontece</small><b data-eco="1"></b></li><li><small>O que atrapalha</small><b data-eco="2"></b></li><li><small>O que muda primeiro</small><b data-eco="3"></b></li></ul></header>
+<section class="sec w plano" id="comprar"><div class="pilha"><h2>O que você recebe</h2><p class="sub">{{MECANISMO}}.</p><ul class="ok" style="gap:20px">{{#ENTREGAS}}<li><span><b>{{NOME}}</b><span class="fraca">{{TEXTO}}</span></span></li>{{/ENTREGAS}}{{#BONUS}}<li><span><b>Bônus: {{NOME}}</b><span class="fraca">{{TEXTO}}</span></span></li>{{/BONUS}}</ul>{{#PROVA}}<blockquote><h3>{{PROVA}}</h3></blockquote>{{/PROVA}}</div>
+<div class="card" data-cta><div><strong>{{PRECO}}</strong>{{#MENSAL}}<p class="menor">por ano, ou {{MENSAL}} por mês</p>{{/MENSAL}}</div>{{#COMPARACAO}}<p>{{COMPARACAO}}.</p>{{/COMPARACAO}}<a class="bt todo" href="{{LINK}}">Começar por {{PRECO}}</a>{{#LIMITE}}<p><b>{{LIMITE}}.</b></p>{{/LIMITE}}<p class="menor">Use {{GARANTIA}} dias. Não conseguiu {{RESULTADO}}? Recebe tudo de volta.</p></div></section>
+<section class="w duvidas" style="padding-bottom:72px"><h2 style="margin-bottom:32px">Ficou alguma dúvida?</h2>
+{{#DUVIDAS}}<details><summary>{{NOME}}</summary><p>{{TEXTO}}</p></details>{{/DUVIDAS}}
+</section>
+<footer class="fim"><div class="w"><span>{{EMPRESA}}</span><span>{{CONTATO}}</span><span>Este site não faz parte da Meta nem do Google.</span></div></footer>
+<div class="compra-fixa"><a class="bt todo" href="#comprar">Começar por {{PRECO}}</a></div>
+<script>{{BASE_JS}}</script>
+</div>
+<script>
+(()=>{const P=[...document.querySelectorAll('[data-passo]')],R=[],V=document.querySelector('.volta'),B=document.querySelector('.fio');let n=0
+// a frase do resultado muda com a resposta 2: responde à trava que a pessoa contou
+const FALA={'Falta de tempo':'Você disse que falta tempo. Por isso a primeira parte é a que devolve tempo, já no primeiro uso.','Não sei por onde começar':'Você disse que não sabe por onde começar. Então comece por um passo só. O resto vem na ordem certa.','Já tentei e não deu certo':'Você já tentou e não deu certo. Aqui muda o jeito, não a sua força de vontade.','Acho tudo caro':'Você acha tudo caro. Compare com o que já está custando deixar como está.'}
+const mostra=k=>{n=k;P.forEach((p,i)=>p.hidden=i!==k);V.hidden=!k;B.firstElementChild.style.width=(k+1)*25+'%';B.setAttribute('aria-valuenow',k+1)}
+P.forEach((p,i)=>p.querySelectorAll('button').forEach(b=>b.onclick=()=>{R[i]=b.textContent;p.querySelectorAll('button').forEach(x=>x.classList.toggle('sim',x===b));setTimeout(()=>{if(i<P.length-1)return mostra(i+1);document.getElementById('quiz').hidden=true;document.getElementById('resultado').hidden=false;document.querySelectorAll('[data-eco]').forEach(e=>e.textContent=R[e.dataset.eco-1]);document.getElementById('fala').textContent=FALA[R[1]];scrollTo(0,0);document.getElementById('titulo').focus({preventScroll:true})},220)}))
+V.onclick=()=>mostra(n-1)})()
+</script>
+</body></html>

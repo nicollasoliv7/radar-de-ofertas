@@ -1,0 +1,8 @@
+dados/
+dados-*/
+node_modules/
+*.db
+*.db-*
+*.log
+.env*
+.DS_Store

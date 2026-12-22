@@ -1,0 +1,15 @@
+{
+  "name": "garimpo-de-ofertas",
+  "version": "1.0.0",
+  "description": "Acha o que já está vendendo na Biblioteca de Anúncios da Meta, dá nota pelo que você procura e ajuda a montar a sua página e os seus anúncios.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/servidor.js --abrir",
+    "exemplo": "node src/servidor.js --exemplo --abrir",
+    "garimpar": "node src/garimpar.js",
+    "ler": "node src/analisar.js",
+    "test": "node --test testes/*.test.js"
+  }
+}

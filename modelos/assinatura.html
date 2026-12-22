@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NOME}}: {{RESULTADO}}</title>
+<meta name="description" content="{{MECANISMO}}.">
+<meta property="og:title" content="{{RESULTADO_M}}">
+<meta property="og:description" content="{{MECANISMO}}.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- PIXEL: cole aqui o código do seu pixel -->
+<style>
+:root{--fundo:#0b1d22;--tinta:#f3f7f6;--fraca:#a9bfc1;--cor:#ffb94a;--na-cor:#2a1800;--carta:#12292f;--fio:#ffffff24;--tit:"Bricolage Grotesque",system-ui,sans-serif;--txt:"Instrument Sans",system-ui,sans-serif;--peso:800;--rb:14px}
+{{BASE_CSS}}
+.a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:clamp(36px,6vw,84px)}.a h1{font-size:clamp(2.375rem,4.7vw,4.125rem)}
+.cena{position:relative;display:grid;gap:14px}.fala{justify-self:end;background:#1d4049;border-radius:20px 20px 5px 20px;padding:14px 18px;max-width:84%;font-weight:600;line-height:1.35}
+.folha{background:#fffdf8;color:#1d2a2c;border-radius:16px;padding:28px 26px 22px;box-shadow:0 40px 70px -34px #000;transform:rotate(-1.4deg);display:grid;gap:13px}.folha h3{font:700 1.25rem/1.2 var(--tit)}.folha .l{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:14px;align-items:center;font-size:.9375rem;line-height:1.3;padding-bottom:12px;border-bottom:1.5px solid #ece6d8}.folha .l i{height:10px;border-radius:9px;background:#e4dcc9;transform-origin:0 50%}
+.pronto{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}.pronto span{background:#d8f3df;color:#14582b;border-radius:99px;padding:6px 14px;font-size:.9375rem}
+.anda .fala{animation:sobe .4s both}.anda .folha{animation:sobe .55s .9s both}.anda .l{animation:sobe .4s both;animation-delay:calc(1.2s + var(--i)*.45s)}.anda .l i{animation:cresce .5s both;animation-delay:calc(1.4s + var(--i)*.45s)}.anda .pronto{animation:sobe .4s 2.9s both}@keyframes sobe{from{opacity:0;translate:0 16px}}@keyframes cresce{from{transform:scaleX(0)}}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1.5px solid var(--fio)}.tres li{padding:26px 24px;line-height:1.35}.tres li+li{border-left:1.5px solid var(--fio)}.tres b{display:block;font:700 1.5rem/1.15 var(--tit);color:var(--cor)}
+.lados{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin-top:40px}.lados>div{border-radius:22px;padding:32px;display:grid;gap:16px;align-content:start}.hoje{background:#0f262c;color:var(--fraca)}.hoje li{text-decoration:line-through;text-decoration-color:#ff7a5c;text-decoration-thickness:2px}.hoje ul{display:grid;gap:14px}.agora{background:#f3f7f6;color:#12292f}.agora .ok{--cor:#1b7f45}
+.partes{margin-top:44px}.partes li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px 40px;padding:28px 0;border-top:1.5px solid var(--fio);align-items:baseline}.partes b{font:700 clamp(1.375rem,2.4vw,1.875rem)/1.15 var(--tit)}
+.passos{counter-reset:p;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}.passos li{counter-increment:p}.passos li::before{content:counter(p);font:800 3.5rem/1 var(--tit);color:var(--cor);display:block;margin-bottom:12px}
+.preco{background:#f3f7f6;color:#12292f;border-radius:30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);overflow:hidden}.preco>div{padding:clamp(28px,4.4vw,56px)}.preco .fraca{color:#48636a}.preco .ok{--cor:#1b7f45}.paga{background:#ffb94a;display:grid;gap:18px;align-content:center;color:#2a1800}.paga .fraca{color:#5a3a06!important}.paga .bt{background:#12292f;color:#fff}.paga strong{font:800 clamp(3rem,6vw,4.75rem)/.95 var(--tit);letter-spacing:-.04em;display:block;white-space:nowrap}
+.troca{display:inline-flex;background:#2a180022;border-radius:12px;padding:4px;justify-self:start}.troca label{position:relative;padding:11px 18px;border-radius:9px;font-weight:700;cursor:pointer;line-height:1.2}.troca input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}.troca label:has(:checked){background:#fff}.troca label:has(:focus-visible){outline:3px solid #12292f}.paga:has(#mes:checked) .ano,.paga:not(:has(#mes:checked)) .mes{display:none}
+@media(max-width:800px){.a,.lados,.partes li,.passos,.preco{grid-template-columns:minmax(0,1fr)}.a{gap:40px}.tres{grid-template-columns:minmax(0,1fr)}.tres li{padding:18px 0}.tres li+li{border-left:0;border-top:1.5px solid var(--fio)}}
+</style>
+</head>
+<body>
+<main>
+<header class="w a"><div class="pilha"><h1>{{RESULTADO_M}}, sem {{SEM}}.</h1><p class="sub">Pra {{PUBLICO}} que cansaram de {{PROBLEMA}}. {{MECANISMO}}.</p><a class="bt" href="#comprar" data-cta>Começar agora</a><p class="menor fraca">{{PRECO}}{{#MENSAL}} por ano{{/MENSAL}}. {{GARANTIA}} dias pra pedir o dinheiro de volta.</p></div>
+<div class="cena anda" aria-label="Você pede e o trabalho sai pronto"><p class="fala">Preciso {{RESULTADO}}.</p><div class="folha"><h3>{{NOME}}</h3>{{#ENTREGAS}}<div class="l" style="--i:{{N}}"><span>{{NOME}}</span><i></i></div>{{/ENTREGAS}}<div class="pronto">Está pronto<span>{{TEMPO}}</span></div></div></div></header>
+<ul class="w tres"><li><b>{{TEMPO_M}}</b>é o tempo que leva</li><li><b>Sem {{SEM}}</b>do começo ao fim</li><li><b>{{GARANTIA}} dias</b>pra testar e desistir se quiser</li></ul>
+<section class="sec w"><h2>O trabalho é o mesmo. Muda quem faz a parte chata.</h2><div class="lados"><div class="hoje"><h3>Do jeito de hoje</h3><ul><li>{{PROBLEMA_M}}</li><li>Depender de {{SEM}}</li><li>Descobrir o erro só depois que mandou</li></ul></div><div class="agora"><h3>Com {{NOME}}</h3><ul class="ok"><li><span>{{RESULTADO_M}}</span></li><li><span>Pronto em {{TEMPO}}</span></li><li><span>Você confere antes de usar</span></li></ul></div></div></section>
+<section class="w"><h2>O que ele tira das suas costas</h2><ul class="partes">{{#ENTREGAS}}<li><b>{{NOME}}</b><span class="fraca">{{TEXTO}}</span></li>{{/ENTREGAS}}</ul></section>
+<section class="sec w"><h2>Você faz três coisas</h2><ol class="passos"><li><h3>Pede</h3><p class="fraca">Diz o que precisa, do seu jeito.</p></li><li><h3>Confere</h3><p class="fraca">{{MECANISMO}}.</p></li><li><h3>Usa</h3><p class="fraca">Em {{TEMPO}} você já está com ele na mão.</p></li></ol></section>
+{{#PROVA}}<section class="w" style="padding-bottom:clamp(64px,9vw,120px)"><blockquote><h2>{{PROVA}}</h2></blockquote></section>{{/PROVA}}
+<section class="w" id="comprar" data-cta><div class="preco"><div class="pilha" style="align-content:start"><h2>Tudo o que entra</h2><ul class="ok">{{#ENTREGAS}}<li><span><b>{{NOME}}</b><span class="fraca">{{TEXTO}}</span></span></li>{{/ENTREGAS}}{{#BONUS}}<li><span><b>De bônus: {{NOME}}</b><span class="fraca">{{TEXTO}}</span></span></li>{{/BONUS}}</ul></div>
+<div class="paga">{{#MENSAL}}<div class="troca" role="group" aria-label="Forma de pagar"><label><input type="radio" name="plano" id="ano" checked>Por ano</label><label><input type="radio" name="plano" id="mes">Por mês</label></div>{{/MENSAL}}<div class="ano"><strong>{{PRECO}}</strong>{{#MENSAL}}<p>por ano. Dá {{POR_MES}} por mês.</p>{{/MENSAL}}{{^MENSAL}}<p>uma vez só, sem mensalidade.</p>{{/MENSAL}}</div>{{#MENSAL}}<div class="mes"><strong>{{MENSAL}}</strong><p>por mês. Cancela quando quiser.</p></div>{{/MENSAL}}{{#COMPARACAO}}<p>{{COMPARACAO}}.</p>{{/COMPARACAO}}<a class="bt todo" href="{{LINK}}">Começar agora</a>{{#LIMITE}}<p class="menor"><b>{{LIMITE}}.</b></p>{{/LIMITE}}<p class="menor fraca">Se em {{GARANTIA}} dias você não conseguir {{RESULTADO}}, mande uma mensagem e receba tudo de volta.</p></div></div></section>
+<section class="sec w duvidas"><h2 style="margin-bottom:32px">Antes de você decidir</h2>
+{{#DUVIDAS}}<details><summary>{{NOME}}</summary><p>{{TEXTO}}</p></details>{{/DUVIDAS}}
+</section></main>
+<footer class="fim"><div class="w"><span>{{EMPRESA}}</span><span>{{CONTATO}}</span><span>Este site não faz parte da Meta nem do Google.</span></div></footer>
+<div class="compra-fixa"><a class="bt todo" href="#comprar">Começar agora</a></div>
+<script>{{BASE_JS}}</script>
+</body></html>

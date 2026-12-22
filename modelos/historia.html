@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NOME}}: uma história curta</title>
+<meta name="description" content="{{MECANISMO}}.">
+<meta property="og:title" content="{{RESULTADO_M}}">
+<meta property="og:description" content="{{MECANISMO}}.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Figtree:wght@600;700&display=swap" rel="stylesheet">
+<!-- PIXEL: cole aqui o código do seu pixel -->
+<style>
+:root{--fundo:#fff;--tinta:#16181d;--fraca:#5b606b;--cor:#d6246e;--na-cor:#fff;--carta:#fff;--fio:#16181d22;--tit:Newsreader,Georgia,serif;--txt:Newsreader,Georgia,serif;--peso:600}
+{{BASE_CSS}}
+body{font-size:1.3125rem;line-height:1.6}h1{letter-spacing:-.035em;font-size:clamp(2.750rem,7.500vw,6.500rem);line-height:.98}h2{letter-spacing:-.025em}.bt,.duvidas summary,.fim,.menor,.compra-fixa{font-family:Figtree,system-ui,sans-serif}.t{width:min(660px,100% - 40px);margin-inline:auto;display:grid;gap:1.15em}.t h2{margin-top:1em}
+.dia{background:#ffe9a8;padding-block:clamp(48px,9vw,130px)}.noite{background:#16181d;color:#f1ede4;--fraca:#aab0bd;padding-block:clamp(48px,9vw,130px)}.noite h2{font-size:clamp(2.250rem,5.500vw,4.750rem);line-height:1.02}.dia .w,.noite .w{display:grid;gap:28px}.dia p,.noite p{max-width:34ch;font-size:clamp(1.375rem,2.300vw,1.875rem);line-height:1.38}.noite p:last-child{color:var(--fraca)}
+.hora{font:700 1rem/1.3 Figtree,sans-serif;display:flex;gap:12px;align-items:center}.hora svg{width:44px;height:44px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.hora g{transform-origin:12px 12px;animation:gira 2.200s cubic-bezier(.4,0,.2,1) both}@keyframes gira{from{transform:rotate(-540deg)}}
+.crenca{display:grid;gap:14px;padding-block:34px;border-top:1.500px solid var(--fio)}.crenca s{font-size:clamp(1.500rem,3vw,2.125rem);line-height:1.2;font-weight:600;text-decoration-color:var(--cor);text-decoration-thickness:3px;color:var(--fraca);text-wrap:balance}
+.grifo{background:linear-gradient(#0000 58%,#ffd3e4 0);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.paga{background:#ffe9a8;padding-block:clamp(56px,8vw,110px);margin-top:clamp(56px,8vw,110px)}.paga strong{font:700 clamp(4.500rem,13vw,9rem)/.9 var(--tit);letter-spacing:-.06em;white-space:nowrap}.paga .ok{font-size:1.1875rem}.paga .bt{justify-self:start}
+</style>
+</head>
+<body>
+<main>
+<header class="dia"><div class="w"><p class="hora"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><g><path d="M12 12V6M12 12l4 2"/></g></svg>Imagine a cena</p><h1>{{RESULTADO_M}}.</h1><p>Em {{TEMPO}}. Sem {{SEM}}. E o resto do dia é seu.</p><a class="bt" style="justify-self:start" href="#comprar" data-cta>Quero isso pra mim</a></div></header>
+<section class="noite"><div class="w"><p class="hora">Agora a cena de verdade</p><h2>{{PROBLEMA_M}}.</h2><p>De novo.</p><p>E o pior é achar que é assim pra todo mundo.</p></div></section>
+<article class="t" style="padding-top:clamp(56px,8vw,110px)"><p>Eu escrevi esta página pra {{PUBLICO}}.</p><p>Não pra quem está começando do nada, e sim pra quem já trabalha bem e mesmo assim passa por isto: {{PROBLEMA}}.</p><p><span class="grifo">O problema não é você. É o jeito que te ensinaram.</span></p><h2>Três coisas que te contaram, e não são verdade</h2></article>
+<div class="t" style="gap:0;margin-top:32px"><div class="crenca"><s>“É assim mesmo, faz parte.”</s><p>Não faz. {{MECANISMO}}. Quando isso acontece, o problema some da sua rotina.</p></div><div class="crenca"><s>“Pra resolver, só com muito tempo.”</s><p>Leva {{TEMPO}}. Você faz uma vez, vê funcionando e repete.</p></div><div class="crenca"><s>“Isso é caro.”</s><p>{{#COMPARACAO}}{{COMPARACAO}}. {{/COMPARACAO}}Aqui são {{PRECO}}.</p></div></div>
+<article class="t" style="margin-top:32px"><h2>Foi por isso que eu fiz {{NOME}}</h2><p>É isto que você recebe:</p><ul class="ok" style="gap:20px">{{#ENTREGAS}}<li><span><b>{{NOME}}</b><span class="fraca">{{TEXTO}}</span></span></li>{{/ENTREGAS}}</ul>{{#PROVA}}<blockquote><h2>{{PROVA}}</h2></blockquote>{{/PROVA}}<h2>E se não servir pra mim?</h2><p>Você usa por {{GARANTIA}} dias. Se não conseguir {{RESULTADO}}, manda uma mensagem e eu devolvo o dinheiro inteiro.</p><p>Se eu não confiasse, não escreveria isso.</p></article>
+<section class="paga" id="comprar" data-cta><div class="t"><strong>{{PRECO}}</strong>{{#MENSAL}}<p>por ano, ou {{MENSAL}} por mês.</p>{{/MENSAL}}{{#BONUS}}<p><b>Bônus: {{NOME}}.</b> {{TEXTO}}.</p>{{/BONUS}}<a class="bt" href="{{LINK}}">Quero começar hoje</a>{{#LIMITE}}<p><b>{{LIMITE}}.</b></p>{{/LIMITE}}</div></section>
+<section class="sec t duvidas"><h2 style="margin:0 0 12px">Perguntas que chegam sempre</h2><div>
+{{#DUVIDAS}}<details><summary>{{NOME}}</summary><p>{{TEXTO}}</p></details>{{/DUVIDAS}}
+</div></section></main>
+<footer class="fim"><div class="w"><span>{{EMPRESA}}</span><span>{{CONTATO}}</span><span>Este site não faz parte da Meta nem do Google.</span></div></footer>
+<div class="compra-fixa"><a class="bt todo" href="#comprar">Quero começar hoje</a></div>
+<script>{{BASE_JS}}</script>
+</body></html>
