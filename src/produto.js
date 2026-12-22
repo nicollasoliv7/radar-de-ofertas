@@ -18,13 +18,15 @@ const CAMPOS = [
   linha('limite', 'Motivo real pra comprar agora', 'Prazo, vaga ou reajuste que existe mesmo. Sem isso, a parte some.', ''),
   { ...linha('duvidas', 'Perguntas que sempre fazem', 'Uma por linha. Pergunta? Resposta.', 'Funciona no meu celular? Funciona em qualquer celular com internet.\nPreciso instalar alguma coisa? Não. Abre pelo link que chega no seu e-mail.\nE se eu não gostar? Você pede o dinheiro de volta dentro do prazo e recebe tudo.'), linhas: true },
   linha('link', 'Link de compra', 'O endereço do seu pagamento.', ''),
+  { ...linha('foto', 'Uma foto sua ou do seu trabalho', 'Entra no lugar da foto de exemplo. Foto de verdade é melhor que foto de banco.', ''), imagem: true },
   linha('empresa', 'Quem vende', 'Nome da empresa e CNPJ, pro rodapé.', ''),
   linha('contato', 'Contato', 'E-mail ou WhatsApp de atendimento.', ''),
 ];
 const EXEMPLO = Object.fromEntries(CAMPOS.map((c) => [c.id, c.exemplo]));
 const limpar = (x = {}) => Object.fromEntries(CAMPOS.map((c) => {
+  if (c.imagem) { const f = String(x[c.id] ?? ''); return [c.id, f.length < 6e5 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(f) ? f : '']; }
   let v = String(x[c.id] ?? '').trim().slice(0, c.linhas ? 3000 : 300);
-  if (c.numero) { v = v.replace(/[^\d.,]/g, ''); if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.'); v = Number(v) > 0 ? String(Number(v)) : ''; }
+  if (c.numero) { v = v.replace(/[^\d.,]/g, ''); if (v.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '').replace(',', '.'); v = Number(v) > 0 ? String(Number(v)) : ''; }
   if (c.id === 'link' && !/^https:\/\//i.test(v)) v = '';
   return [c.id, v];
 }));

@@ -13,6 +13,11 @@ test('todo modelo sai completo, sem marca sobrando', () => {
 test('o que não foi preenchido some ou aparece entre colchetes, nunca é inventado', () => {
   for (const m of Object.keys(MODELOS)) { const { html, faltam } = montar(m, { ...cheio, prova: '', limite: '', bonus: '', mensal: '', empresa: '' }); assert.ok(faltam.length === 1 && html.includes(`[${faltam[0]}]`), m); assert.ok(!html.includes('Prova única') && !/B[ôo]nus/.test(html.replace(/<style>[\s\S]*?<\/style>/, '')), m); }
 });
+test('preço com ponto de milhar e foto da pessoa entram certos', () => {
+  for (const [digitado, sai] of [['1.297', 'R$ 1.297'], ['1.297,50', 'R$ 1.297,50'], ['19.9', 'R$ 19,90'], ['R$ 47', 'R$ 47']]) assert.ok(montar('kit', Produto.limpar({ ...cheio, preco: digitado })).html.includes(sai), digitado);
+  const foto = 'data:image/jpeg;base64,AAAA'; assert.equal(Produto.limpar({ foto: 'https://x.example/a.jpg' }).foto, ''); assert.equal(Produto.limpar({ foto: `${foto});}</style>` }).foto, '');
+  for (const m of Object.keys(MODELOS)) { const { html } = montar(m, Produto.limpar({ ...cheio, foto })); assert.ok(html.includes(foto) && !html.includes('data:image/webp'), m); }
+});
 test('texto digitado nunca vira código na página', () => {
   for (const m of Object.keys(MODELOS)) assert.ok(!montar(m, { ...cheio, nome: '<img src=x onerror=1>', entregas: '<script>x</script>: y' }).html.match(/<img src=x|<script>x/), m);
 });

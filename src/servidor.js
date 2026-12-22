@@ -81,7 +81,7 @@ function arquivo(req, res, f) {
   if (r && de >= s.size) { res.writeHead(416); return res.end(); }
   res.writeHead(r ? 206 : 200, { ...h, 'accept-ranges': 'bytes', 'content-length': ate - de + 1, ...(r && { 'content-range': `bytes ${de}-${ate}/${s.size}` }) }); fs.createReadStream(f, { start: de, end: ate }).pipe(res);
 }
-const corpo = (req) => new Promise((ok, nao) => { let t = ''; req.on('data', (d) => { t += d; if (t.length > 2e5) { nao(new Error('grande demais')); req.destroy(); } }); req.on('end', () => { try { ok(JSON.parse(t || '{}')); } catch { nao(new Error('pedido inválido')); } }); });
+const corpo = (req) => new Promise((ok, nao) => { let t = ''; req.on('data', (d) => { t += d; if (t.length > 8e5) { nao(new Error('grande demais')); req.destroy(); } }); req.on('end', () => { try { ok(JSON.parse(t || '{}')); } catch { nao(new Error('pedido inválido')); } }); });
 const servidor = http.createServer(async (req, res) => {
   res.setHeader('x-content-type-options', 'nosniff'); res.setHeader('referrer-policy', 'no-referrer');
   const json = (s, d) => { res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(d)); };
